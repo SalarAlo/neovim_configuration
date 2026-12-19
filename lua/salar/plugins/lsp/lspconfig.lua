@@ -34,7 +34,7 @@ return {
 				local opts = { buffer = ev.buf, silent = true }
 
 				local client = vim.lsp.get_client_by_id(ev.data.client_id)
-				if client and client.server_capabilities.semanticTokensProvider then
+				if client and client.name ~= "leanls" and client.server_capabilities.semanticTokensProvider then
 					client.server_capabilities.semanticTokensProvider = nil
 				end
 
